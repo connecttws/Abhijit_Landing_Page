@@ -12,6 +12,8 @@ import {
   Video
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import ProofSection from "@/components/ProofSection";
+import contentData from "@/data/content.json";
 
 export default function ThankYouPage() {
   return (
@@ -212,7 +214,14 @@ export default function ThankYouPage() {
         </div>
       </section>
 
-      {/* 3. Bottom Back to Home CTA */}
+      {/* 3. Testimonials / Proof Section (Same as main page, right after Meet The Founder) */}
+      <ProofSection
+        data={contentData.proofSection}
+        showCta={false}
+        bgClassName="bg-[#123835] border-t border-white/10"
+      />
+
+      {/* 4. Bottom Back to Home CTA */}
       <section className="py-12 bg-white border-t border-slate-200 text-center">
         <div className="mx-auto max-w-md px-4">
           <Link

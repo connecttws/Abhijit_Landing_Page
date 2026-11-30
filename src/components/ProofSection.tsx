@@ -8,10 +8,17 @@ import { ProofSectionData } from "@/types/landing";
 
 interface ProofSectionProps {
   data: ProofSectionData;
-  onOpenModal: () => void;
+  onOpenModal?: () => void;
+  showCta?: boolean;
+  bgClassName?: string;
 }
 
-export default function ProofSection({ data, onOpenModal }: ProofSectionProps) {
+export default function ProofSection({
+  data,
+  onOpenModal,
+  showCta = true,
+  bgClassName = "bg-[#1F5F5B]",
+}: ProofSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All (11)");
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -36,7 +43,7 @@ export default function ProofSection({ data, onOpenModal }: ProofSectionProps) {
   };
 
   return (
-    <section id="reviews" className="py-14 sm:py-24 bg-[#1F5F5B] text-white relative overflow-hidden">
+    <section id="reviews" className={`py-14 sm:py-24 ${bgClassName} text-white relative overflow-hidden`}>
       {/* Background patterns */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl" />
@@ -98,7 +105,7 @@ export default function ProofSection({ data, onOpenModal }: ProofSectionProps) {
             ref={scrollRef}
             className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 pt-2 px-2 -mx-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
-            {filteredImages.map((img) => (
+            {filteredImages.map((img, idx) => (
               <motion.div
                 key={img.src}
                 initial={{ opacity: 0 }}
@@ -114,8 +121,11 @@ export default function ProofSection({ data, onOpenModal }: ProofSectionProps) {
                     src={img.src}
                     alt={img.alt}
                     fill
+                    priority={idx < 3}
+                    loading="eager"
+                    quality={80}
                     className="object-contain p-2 transition-transform duration-300 group-hover:scale-102"
-                    sizes="(max-width: 640px) 340px, 420px"
+                    sizes="(max-width: 640px) 280px, (max-width: 768px) 340px, 360px"
                   />
 
                   {/* Always-Visible Zoom Hint */}
@@ -168,18 +178,20 @@ export default function ProofSection({ data, onOpenModal }: ProofSectionProps) {
         </div>
 
         {/* Section Bottom CTA */}
-        <div className="mt-12 sm:mt-16 text-center">
-          <button
-            onClick={onOpenModal}
-            className="group relative inline-flex items-center justify-center gap-3 rounded-2xl bg-[#E8704A] hover:bg-[#D85E38] text-white px-8 sm:px-10 py-4 text-base sm:text-lg font-black shadow-xl shadow-black/20 transition-all hover:scale-105 active:scale-95 cursor-pointer border-b-4 border-[#014D82]"
-          >
-            <span>Book my free Anxiety-Breakdown Consultation</span>
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-          </button>
-          <p className="mt-3 text-xs sm:text-sm text-[#D6E5E0]">
-            Join 300+ people who stopped masking symptoms with 5,000+ hours of proven teaching experience.
-          </p>
-        </div>
+        {showCta && onOpenModal && (
+          <div className="mt-12 sm:mt-16 text-center">
+            <button
+              onClick={onOpenModal}
+              className="group relative inline-flex items-center justify-center gap-3 rounded-2xl bg-[#E8704A] hover:bg-[#D85E38] text-white px-8 sm:px-10 py-4 text-base sm:text-lg font-black shadow-xl shadow-black/20 transition-all hover:scale-105 active:scale-95 cursor-pointer border-b-4 border-[#014D82]"
+            >
+              <span>Book my free Anxiety-Breakdown Consultation</span>
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </button>
+            <p className="mt-3 text-xs sm:text-sm text-[#D6E5E0]">
+              Join 300+ people who stopped masking symptoms with 5,000+ hours of proven teaching experience.
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Lightbox Modal */}
