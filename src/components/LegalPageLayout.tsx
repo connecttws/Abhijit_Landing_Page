@@ -35,13 +35,13 @@ export default function LegalPageLayout({
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 py-3.5 sm:py-4">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-md shadow-[#1F5F5B]/20 group-hover:scale-105 transition-transform shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white overflow-hidden shadow-md shadow-[#1F5F5B]/20 group-hover:scale-105 transition-transform shrink-0">
               <Image
-                src="/images/logo.svg"
+                src="/images/WellnessWithAbhijit Logo_15Dec24.jpg.jpeg"
                 alt="Wellness With Abhijit Logo"
                 width={40}
                 height={40}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col">

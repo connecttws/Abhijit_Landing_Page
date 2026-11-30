@@ -10,13 +10,13 @@ export default function Footer() {
           {/* Brand info */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl overflow-hidden shadow-md shrink-0">
+              <div className="w-10 h-10 rounded-full bg-white overflow-hidden shadow-md shrink-0">
                 <Image
-                  src="/images/logo.svg"
+                  src="/images/WellnessWithAbhijit Logo_15Dec24.jpg.jpeg"
                   alt="Wellness With Abhijit Logo"
                   width={40}
                   height={40}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div>

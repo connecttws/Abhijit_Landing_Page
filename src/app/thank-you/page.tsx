@@ -20,13 +20,13 @@ export default function ThankYouPage() {
       <header className="border-b border-slate-200/80 bg-white/90 backdrop-blur-md py-3.5 sticky top-0 z-30">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-xl overflow-hidden shadow-xs shrink-0">
+            <div className="w-8 h-8 rounded-full bg-white overflow-hidden shadow-xs shrink-0">
               <Image
-                src="/images/logo.svg"
+                src="/images/WellnessWithAbhijit Logo_15Dec24.jpg.jpeg"
                 alt="Wellness With Abhijit Logo"
                 width={32}
                 height={32}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <span className="font-bold text-sm text-[#0F172A] hidden sm:inline">

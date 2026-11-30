@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Sparkles } from "lucide-react";
+import { Calendar, Sparkles } from "lucide-react";
 
 const DEFAULT_CALENDLY_URL =
   "https://calendly.com/wellnesswithabhijit-team/anxiety-breakdown-consultation-with-abhijit";
@@ -19,6 +19,14 @@ declare global {
         url: string;
         parentElement: HTMLElement;
       }) => void;
+      initBadgeWidget?: (options: {
+        url: string;
+        text: string;
+        color: string;
+        textColor: string;
+        branding: boolean;
+      }) => void;
+      initPopupWidget?: (options: { url: string }) => void;
     };
   }
 }
@@ -26,9 +34,38 @@ declare global {
 export default function BookSlotPage() {
   const router = useRouter();
   const widgetRef = useRef<HTMLDivElement>(null);
+  const calendlyUrlRef = useRef<string>(CALENDLY_BASE_URL);
   const redirectedRef = useRef(false);
   const [calendlyUrl, setCalendlyUrl] = useState<string | null>(null);
   const [userName, setUserName] = useState("");
+
+  const initCalendlyWidgets = useCallback((targetUrl: string) => {
+    if (typeof window === "undefined" || !window.Calendly) return;
+
+    if (
+      widgetRef.current &&
+      typeof window.Calendly.initInlineWidget === "function" &&
+      !widgetRef.current.querySelector("iframe")
+    ) {
+      window.Calendly.initInlineWidget({
+        url: targetUrl,
+        parentElement: widgetRef.current,
+      });
+    }
+
+    if (
+      typeof window.Calendly.initBadgeWidget === "function" &&
+      !document.querySelector(".calendly-badge-widget")
+    ) {
+      window.Calendly.initBadgeWidget({
+        url: targetUrl,
+        text: "Schedule time with me",
+        color: "#0069ff",
+        textColor: "#ffffff",
+        branding: true,
+      });
+    }
+  }, []);
 
   useEffect(() => {
     let resolvedUrl = CALENDLY_BASE_URL;
@@ -48,6 +85,7 @@ export default function BookSlotPage() {
       }
     }
 
+    calendlyUrlRef.current = resolvedUrl;
     setCalendlyUrl(resolvedUrl);
 
     // Calendly emits calendly.event_scheduled via postMessage upon slot booking
@@ -55,7 +93,10 @@ export default function BookSlotPage() {
       try {
         const data =
           typeof event.data === "string" ? JSON.parse(event.data) : event.data;
-        if (data?.event === "calendly.event_scheduled" && !redirectedRef.current) {
+        if (
+          data?.event === "calendly.event_scheduled" &&
+          !redirectedRef.current
+        ) {
           redirectedRef.current = true;
           router.push("/thank-you");
         }
@@ -65,56 +106,43 @@ export default function BookSlotPage() {
     };
 
     window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
+    return () => {
+      window.removeEventListener("message", handleMessage);
+      // Clean up floating badge widget if user navigates away from /book-slot
+      document.querySelector(".calendly-badge-widget")?.remove();
+    };
   }, [router]);
 
-  // Ensure Calendly widget initializes reliably even on Next.js client-side navigation
+  // Initialize Calendly reliably on mount & client-side navigation
   useEffect(() => {
-    if (!calendlyUrl || !widgetRef.current) return;
-    if (
-      typeof window !== "undefined" &&
-      window.Calendly &&
-      typeof window.Calendly.initInlineWidget === "function" &&
-      !widgetRef.current.querySelector("iframe")
-    ) {
-      window.Calendly.initInlineWidget({
-        url: calendlyUrl,
-        parentElement: widgetRef.current,
-      });
-    }
-  }, [calendlyUrl]);
+    if (!calendlyUrl) return;
+    initCalendlyWidgets(calendlyUrl);
+  }, [calendlyUrl, initCalendlyWidgets]);
 
   return (
     <main className="min-h-screen w-full flex flex-col bg-[#FBFBFA]">
+      <link
+        href="https://assets.calendly.com/assets/external/widget.css"
+        rel="stylesheet"
+      />
       <Script
         src="https://assets.calendly.com/assets/external/widget.js"
         strategy="afterInteractive"
         onLoad={() => {
-          if (
-            calendlyUrl &&
-            widgetRef.current &&
-            window.Calendly &&
-            typeof window.Calendly.initInlineWidget === "function" &&
-            !widgetRef.current.querySelector("iframe")
-          ) {
-            window.Calendly.initInlineWidget({
-              url: calendlyUrl,
-              parentElement: widgetRef.current,
-            });
-          }
+          initCalendlyWidgets(calendlyUrlRef.current);
         }}
       />
 
       {/* Top Progress Header */}
       <header className="bg-[#1F5F5B] text-white px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-sm shrink-0 sticky top-0 z-20">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg overflow-hidden bg-white/10 shrink-0">
+          <div className="w-8 h-8 rounded-full bg-white overflow-hidden shrink-0">
             <Image
-              src="/images/logo.svg"
-              alt="Wellness With Abhijit"
-              width={28}
-              height={28}
-              className="w-full h-full object-cover"
+              src="/images/WellnessWithAbhijit Logo_15Dec24.jpg.jpeg"
+              alt="Wellness With Abhijit Logo"
+              width={32}
+              height={32}
+              className="w-full h-full object-contain"
             />
           </div>
           <span className="font-bold text-sm sm:text-base tracking-tight">
@@ -150,6 +178,28 @@ export default function BookSlotPage() {
               style={{ minWidth: "320px", height: "700px" }}
             />
           )}
+        </div>
+
+        <div className="mt-5 text-center">
+          <button
+            type="button"
+            onClick={() => {
+              if (
+                typeof window !== "undefined" &&
+                window.Calendly?.initPopupWidget
+              ) {
+                window.Calendly.initPopupWidget({
+                  url: calendlyUrlRef.current,
+                });
+              } else {
+                window.open(calendlyUrlRef.current, "_blank", "noopener,noreferrer");
+              }
+            }}
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#0069ff] hover:bg-[#0055d4] text-white px-6 py-3 text-sm font-bold shadow-md transition-colors cursor-pointer"
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Schedule time with me</span>
+          </button>
         </div>
       </div>
     </main>

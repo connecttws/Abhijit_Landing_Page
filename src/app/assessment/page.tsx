@@ -79,13 +79,13 @@ export default function AssessmentPage() {
       {/* Minimal Top Progress Bar */}
       <header className="bg-[#1F5F5B] text-white px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-sm shrink-0 sticky top-0 z-20">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg overflow-hidden bg-white/10 shrink-0">
+          <div className="w-7 h-7 rounded-full bg-white overflow-hidden shrink-0">
             <Image
-              src="/images/logo.svg"
+              src="/images/WellnessWithAbhijit Logo_15Dec24.jpg.jpeg"
               alt="Wellness With Abhijit"
               width={28}
               height={28}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </div>
           <span className="font-bold text-sm sm:text-base tracking-tight">

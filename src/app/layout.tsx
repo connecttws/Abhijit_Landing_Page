@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Fix your anxiety from the root, not just symptoms. A 90-day psycho-somatic reset measured on the GAD-7 anxiety scale.",
   icons: {
     icon: [
-      { url: "/images/logo.svg", type: "image/svg+xml" },
+      { url: "/images/WellnessWithAbhijit%20Logo_15Dec24.jpg.jpeg", type: "image/jpeg" },
     ],
   },
 };
