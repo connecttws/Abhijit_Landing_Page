@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Script from "next/script";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
@@ -13,6 +12,7 @@ export default function AssessmentPage() {
   const router = useRouter();
   const [tallyUrl, setTallyUrl] = useState<string | null>(null);
   const [userName, setUserName] = useState("");
+  const [iframeHeight, setIframeHeight] = useState<number>(680);
   const redirectedRef = useRef(false);
 
   useEffect(() => {
@@ -44,15 +44,33 @@ export default function AssessmentPage() {
       try {
         const payload =
           typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+
         if (payload?.event === "Tally.FormSubmitted") {
           goToCalendly();
+          return;
+        }
+
+        // Ignore Tally.FormRedirect (which points to an inactive Systeme.io URL in Tally settings)
+        // and only route to our internal Calendly step (/book-slot).
+        if (payload?.event === "Tally.FormRedirect") {
+          goToCalendly();
+          return;
+        }
+
+        if (
+          payload?.event === "Tally.FormHeightChanged" &&
+          typeof payload?.payload?.height === "number"
+        ) {
+          setIframeHeight(Math.max(580, payload.payload.height + 40));
         }
       } catch {
-        if (
-          typeof event.data === "string" &&
-          event.data.includes("Tally.FormSubmitted")
-        ) {
-          goToCalendly();
+        if (typeof event.data === "string") {
+          if (
+            event.data.includes("Tally.FormSubmitted") ||
+            event.data.includes("Tally.FormRedirect")
+          ) {
+            goToCalendly();
+          }
         }
       }
     };
@@ -63,28 +81,15 @@ export default function AssessmentPage() {
 
   return (
     <main className="min-h-screen w-full flex flex-col bg-[#FBFBFA]">
-      <Script
-        src="https://tally.so/widgets/embed.js"
-        strategy="afterInteractive"
-        onLoad={() => {
-          const tally = (
-            window as unknown as { Tally?: { loadEmbeds: () => void } }
-          ).Tally;
-          if (tally && typeof tally.loadEmbeds === "function") {
-            tally.loadEmbeds();
-          }
-        }}
-      />
-
       {/* Minimal Top Progress Bar */}
       <header className="bg-[#1F5F5B] text-white px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-sm shrink-0 sticky top-0 z-20">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-full bg-white overflow-hidden shrink-0">
+          <div className="w-8 h-8 rounded-full bg-white overflow-hidden shrink-0">
             <Image
               src="/images/WellnessWithAbhijit Logo_15Dec24.jpg.jpeg"
               alt="Wellness With Abhijit"
-              width={28}
-              height={28}
+              width={32}
+              height={32}
               className="w-full h-full object-contain"
             />
           </div>
@@ -107,15 +112,16 @@ export default function AssessmentPage() {
           {tallyUrl && (
             <iframe
               src={tallyUrl}
-              data-tally-src={tallyUrl}
               loading="eager"
               width="100%"
-              height="800"
+              height={iframeHeight}
               frameBorder="0"
               marginHeight={0}
               marginWidth={0}
+              sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
               title="Pre-Consultation Assessment"
               className="w-full min-h-[75vh] border-0"
+              style={{ height: `${iframeHeight}px` }}
             />
           )}
         </div>
