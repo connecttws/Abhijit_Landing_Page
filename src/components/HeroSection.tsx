@@ -45,14 +45,14 @@ export default function HeroSection({ data, onOpenModal }: HeroSectionProps) {
           </span>
         </p>
 
-        {/* VSL Video Frame */}
+        {/* VSL Video Frame (Commented out until VSL is ready)
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
           className="mt-8 sm:mt-12 relative w-full max-w-3xl sm:max-w-4xl mx-auto"
         >
-          {/* Subtle Ambient Glow Behind Video Frame */}
+          {/* Subtle Ambient Glow Behind Video Frame *\/}
           <div className="absolute -inset-1.5 bg-gradient-to-r from-[#1F5F5B]/30 via-[#E8704A]/25 to-[#1F5F5B]/30 rounded-3xl blur-xl opacity-75 pointer-events-none" />
 
           <div className="relative aspect-video w-full rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border-4 border-white/90 bg-[#123835]">
@@ -66,7 +66,7 @@ export default function HeroSection({ data, onOpenModal }: HeroSectionProps) {
               />
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#123835] via-[#0F2D2A] to-[#0A1F1D] text-white p-6 text-center">
-                {/* Subtle Grid overlay */}
+                {/* Subtle Grid overlay *\/}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
                 <div className="relative z-10 flex flex-col items-center">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-2xl shadow-black/40">
@@ -77,6 +77,7 @@ export default function HeroSection({ data, onOpenModal }: HeroSectionProps) {
             )}
           </div>
         </motion.div>
+        */}
 
         {/* CTA Container */}
         <div className="mt-8 sm:mt-10 flex flex-col items-center justify-center gap-3">
