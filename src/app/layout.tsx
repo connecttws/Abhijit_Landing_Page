@@ -23,6 +23,8 @@ export default function RootLayout({
       <head>
         <Script
           src="/crm-lead-tracker.js"
+          data-crm-key="bcl_pub_booclient-team_6-axis-method-891f2b"
+          data-api-url="https://clientcrmsystem.vercel.app/api/public/leads"
           strategy="afterInteractive"
         />
         {/* Meta Pixel Code */}
