@@ -83,6 +83,7 @@ export default function CoachProfileSection({ onOpenModal }: CoachProfileSection
                   src="/images/abhijit-nayyar.jpeg"
                   alt="Abhijit Nayyar"
                   fill
+                  sizes="(max-width: 640px) 48px, 56px"
                   className="object-cover object-center"
                 />
               </div>
