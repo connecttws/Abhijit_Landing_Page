@@ -37,12 +37,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Authenticate with Google using Service Account
-    const auth = new google.auth.GoogleAuth({
-      credentials: {
-        client_email: clientEmail,
-        private_key: privateKey,
-      },
+    // 2. Authenticate with Google using Service Account JWT
+    const auth = new google.auth.JWT({
+      email: clientEmail,
+      key: privateKey,
       scopes: ["https://www.googleapis.com/auth/spreadsheets"],
     });
 
