@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { Loader2, Sparkles } from "lucide-react";
+import { ArrowRight, Loader2, Sparkles } from "lucide-react";
 
 const BASE_TALLY_URL =
   "https://tally.so/embed/KppG7M?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
 
+const RAZORPAY_PAYMENT_URL = "https://rzp.io/rzp/Gdti5vIV";
+
 export default function AssessmentPage() {
-  const router = useRouter();
   const [tallyUrl, setTallyUrl] = useState<string | null>(null);
   const [userName, setUserName] = useState("");
   const [iframeHeight, setIframeHeight] = useState<number>(680);
@@ -18,9 +18,6 @@ export default function AssessmentPage() {
   const redirectedRef = useRef(false);
 
   useEffect(() => {
-    // Prefetch the Calendly booking route & script assets while user fills Tally
-    router.prefetch("/book-slot");
-
     if (typeof window !== "undefined") {
       const name = localStorage.getItem("lead_name") || "";
       const email = localStorage.getItem("lead_email") || "";
@@ -39,11 +36,11 @@ export default function AssessmentPage() {
       setTallyUrl(query ? `${BASE_TALLY_URL}&${query}` : BASE_TALLY_URL);
     }
 
-    const goToCalendly = () => {
+    const goToPayment = () => {
       if (redirectedRef.current) return;
       redirectedRef.current = true;
       setIsRedirecting(true);
-      router.push("/book-slot");
+      window.location.href = RAZORPAY_PAYMENT_URL;
     };
 
     const handleMessage = (event: MessageEvent) => {
@@ -55,7 +52,7 @@ export default function AssessmentPage() {
           payload?.event === "Tally.FormSubmitted" ||
           payload?.event === "Tally.FormRedirect"
         ) {
-          goToCalendly();
+          goToPayment();
           return;
         }
 
@@ -79,7 +76,7 @@ export default function AssessmentPage() {
             event.data.includes("Tally.FormSubmitted") ||
             event.data.includes("Tally.FormRedirect")
           ) {
-            goToCalendly();
+            goToPayment();
           }
         }
       }
@@ -87,23 +84,12 @@ export default function AssessmentPage() {
 
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, [router]);
+  }, []);
 
   return (
     <main className="min-h-screen w-full flex flex-col bg-[#FBFBFA] relative">
-      {/* Pre-warm Calendly DNS & widget script so Step 3 opens fast */}
-      <link rel="preconnect" href="https://assets.calendly.com" />
-      <link rel="preconnect" href="https://calendly.com" />
-      <link
-        rel="preload"
-        href="https://assets.calendly.com/assets/external/widget.js"
-        as="script"
-      />
-      <link
-        rel="preload"
-        href="https://assets.calendly.com/assets/external/widget.css"
-        as="style"
-      />
+      {/* Pre-connect to Razorpay payment page so redirect after Tally is instant */}
+      <link rel="preconnect" href="https://rzp.io" />
 
       {/* Immediate Full-Screen Transition Overlay on Tally Submit */}
       {isRedirecting && (
@@ -114,9 +100,16 @@ export default function AssessmentPage() {
           <h2 className="text-xl sm:text-2xl font-black text-[#0F172A]">
             Assessment Submitted!
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-md">
-            Opening Coach Abhijit’s live calendar so you can pick your preferred slot...
+          <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-md mb-6">
+            Redirecting you to complete your ₹99 consultation booking on Razorpay...
           </p>
+          <a
+            href={RAZORPAY_PAYMENT_URL}
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#E8704A] hover:bg-[#D85E38] text-white px-6 py-3 text-sm font-black shadow-md transition-colors border-b-4 border-[#014D82]"
+          >
+            <span>Proceed to ₹99 Payment</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       )}
 
@@ -141,7 +134,7 @@ export default function AssessmentPage() {
 
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[#D6E5E0] text-xs font-black uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5 text-[#E8704A]" />
-          <span>Step 2 of 3</span>
+          <span>Step 2 of 4</span>
         </div>
       </header>
 

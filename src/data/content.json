@@ -20,10 +20,10 @@
       "url": "",
       "title": ""
     },
-    "ctaText": "Book my free Anxiety-Breakdown Consultation",
+    "ctaText": "Book My ₹99 Anxiety-Breakdown Consultation",
     "urgencyNote": "If slots are full, kindly try later",
     "trustBadges": [
-      "100% free consultation",
+      "₹99 1-on-1 consultation",
       "No pills or heavy supplements",
       "Measured on the GAD-7 scale",
       "Private 1-on-1 call with Abhijit"
@@ -133,7 +133,7 @@
         "description": "Everyone sees you as the strong, sorted one, so you have no one to vent to. You just keep it all inside."
       }
     ],
-    "ctaText": "Book my free Anxiety-Breakdown Consultation"
+    "ctaText": "Book My ₹99 Anxiety-Breakdown Consultation"
   },
   "methodology": {
     "title": "Introducing: The 6-axis psycho-somatic reset",
@@ -192,7 +192,7 @@
         ]
       }
     ],
-    "ctaText": "Book my free Anxiety-Breakdown Consultation"
+    "ctaText": "Book My ₹99 Anxiety-Breakdown Consultation"
   },
   "notForYou": {
     "title": "This is not for you if…",
@@ -227,7 +227,7 @@
       "answer": "Yes. It is built for IT professionals with full calendars. The core practice is 10 minutes a day, plus 2-minute desk resets between calls. With journaling and your daily check-in, plan for 20 to 30 minutes in total, and one private live session a week."
     },
     {
-      "question": "What happens during the free Anxiety-Breakdown Consultation?",
+      "question": "What happens during the ₹99 Anxiety-Breakdown Consultation?",
       "answer": "It is a private 30 to 45 minute call with Abhijit. You get your current anxiety score, the two or three root causes driving your anxiety, one breathing reset you can use the same day, and a clear picture of what your 90 days would look like."
     },
     {
@@ -244,9 +244,9 @@
     }
   ],
   "popupModal": {
-    "stepBadge": "STEP 1 OF 3",
+    "stepBadge": "STEP 1 OF 4",
     "title": "Let’s complete what you started",
-    "subtitle": "Lock in your complimentary 1-on-1 Anxiety-Breakdown Consultation session.",
+    "subtitle": "Lock in your ₹99 1-on-1 Anxiety-Breakdown Consultation session.",
     "fields": [
       { "name": "name", "label": "Full Name", "placeholder": "Enter your full name", "required": true, "type": "text" },
       { "name": "email", "label": "Email Address", "placeholder": "Enter your email address", "required": true, "type": "email" },

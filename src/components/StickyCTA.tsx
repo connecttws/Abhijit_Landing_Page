@@ -11,7 +11,7 @@ interface StickyCTAProps {
 
 export default function StickyCTA({
   onOpenModal,
-  ctaText = "Book my free Anxiety-Breakdown Consultation",
+  ctaText = "Book My ₹99 Anxiety-Breakdown Consultation",
 }: StickyCTAProps) {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -56,7 +56,7 @@ export default function StickyCTA({
 
             <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-amber-800">
               <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span>If slots are full, kindly try later • 100% Free Consultation</span>
+              <span>If slots are full, kindly try later • ₹99 1-on-1 Consultation</span>
             </div>
           </div>
         </motion.div>

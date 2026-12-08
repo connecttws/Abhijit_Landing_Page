@@ -177,7 +177,7 @@ export default function BookSlotPage() {
 
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[#D6E5E0] text-xs font-black uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5 text-[#E8704A]" />
-          <span>Step 3 of 3</span>
+          <span>Step 4 of 4</span>
         </div>
       </header>
 

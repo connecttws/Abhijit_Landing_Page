@@ -141,7 +141,7 @@ export default function CoachProfileSection({ onOpenModal }: CoachProfileSection
                 onClick={onOpenModal}
                 className="group inline-flex items-center justify-center gap-3 w-full sm:w-auto rounded-2xl bg-[#E8704A] hover:bg-[#D85E38] text-white px-8 sm:px-10 py-4 text-base sm:text-lg font-black shadow-xl shadow-black/20 transition-all hover:scale-105 active:scale-95 cursor-pointer border-b-4 border-[#014D82]"
               >
-                <span>Book my free Anxiety-Breakdown Consultation</span>
+                <span>Book My ₹99 Anxiety-Breakdown Consultation</span>
                 <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
               </button>
             </div>
