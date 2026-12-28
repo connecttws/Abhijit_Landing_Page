@@ -11,7 +11,7 @@ interface StickyCTAProps {
 
 export default function StickyCTA({
   onOpenModal,
-  ctaText = "Book My ₹99 Anxiety-Breakdown Consultation",
+  ctaText = "Book my ₹99 Root-cause call",
 }: StickyCTAProps) {
   const [isVisible, setIsVisible] = useState(false);
 

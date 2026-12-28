@@ -30,19 +30,16 @@ export default function HeroSection({ data, onOpenModal }: HeroSectionProps) {
 
         {/* Main Headline */}
         <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[52px] font-black tracking-tight text-[#0F172A] leading-[1.25] sm:leading-[1.2] max-w-4xl mx-auto">
-          <span>Lower your </span>
+          <span>{data.headline.prefix}</span>
           <span className="text-[#E8704A] underline decoration-[#E8704A]/30 decoration-wavy decoration-2">
-            anxiety score
+            {data.headline.highlight1}
           </span>
-          <span> in 90 days without therapy and pills, using our 6-axis psycho-somatic method, or we keep working with you for free</span>
+          <span>{data.headline.middle}</span>
         </h1>
 
         {/* Sub-headline */}
         <p className="mt-6 sm:mt-8 text-base sm:text-xl text-slate-700 font-medium leading-relaxed max-w-3xl mx-auto">
-          <strong className="text-[#0F172A] font-semibold">Fix your anxiety from the root, not just the symptoms.</strong>
-          <span className="block mt-2 text-slate-600 sm:text-lg">
-            We measure your progress on the GAD-7 anxiety scale. Your first score check is on day 21.
-          </span>
+          <strong className="text-[#0F172A] font-semibold">{data.subheadline}</strong>
         </p>
 
         {/* VSL Video Frame (Commented out until VSL is ready)

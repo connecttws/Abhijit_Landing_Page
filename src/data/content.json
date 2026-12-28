@@ -8,19 +8,19 @@
   "hero": {
     "badge": "It is not a therapy session",
     "headline": {
-      "prefix": "Lower your",
-      "highlight1": "anxiety score",
-      "middle": "in 90 days without therapy and pills, using our 6-axis psycho-somatic method, or we keep working with you for free",
+      "prefix": "Get ahead in your career in 90 days by getting your ",
+      "highlight1": "focus and energy",
+      "middle": " back. No medicines, no therapy needed",
       "highlight2": "",
       "suffix": "",
       "highlight3": ""
     },
-    "subheadline": "Fix your anxiety from the root, not just the symptoms.",
+    "subheadline": "You are a few burnouts away from losing your job and growth; fix it before people see your lack of energy and focus as incompetence",
     "vslVideo": {
       "url": "",
       "title": ""
     },
-    "ctaText": "Book My ₹99 Anxiety-Breakdown Consultation",
+    "ctaText": "Book my ₹99 Root-cause call",
     "urgencyNote": "If slots are full, kindly try later",
     "trustBadges": [
       "₹99 1-on-1 consultation",
@@ -133,7 +133,7 @@
         "description": "Everyone sees you as the strong, sorted one, so you have no one to vent to. You just keep it all inside."
       }
     ],
-    "ctaText": "Book My ₹99 Anxiety-Breakdown Consultation"
+    "ctaText": "Book my ₹99 Root-cause call"
   },
   "methodology": {
     "title": "Introducing: The 6-axis psycho-somatic reset",
@@ -192,7 +192,7 @@
         ]
       }
     ],
-    "ctaText": "Book My ₹99 Anxiety-Breakdown Consultation"
+    "ctaText": "Book my ₹99 Root-cause call"
   },
   "notForYou": {
     "title": "This is not for you if…",
@@ -227,7 +227,7 @@
       "answer": "Yes. It is built for IT professionals with full calendars. The core practice is 10 minutes a day, plus 2-minute desk resets between calls. With journaling and your daily check-in, plan for 20 to 30 minutes in total, and one private live session a week."
     },
     {
-      "question": "What happens during the ₹99 Anxiety-Breakdown Consultation?",
+      "question": "What happens during the ₹99 Root-cause call?",
       "answer": "It is a private 30 to 45 minute call with Abhijit. You get your current anxiety score, the two or three root causes driving your anxiety, one breathing reset you can use the same day, and a clear picture of what your 90 days would look like."
     },
     {
@@ -246,7 +246,7 @@
   "popupModal": {
     "stepBadge": "STEP 1 OF 4",
     "title": "Let’s complete what you started",
-    "subtitle": "Lock in your ₹99 1-on-1 Anxiety-Breakdown Consultation session.",
+    "subtitle": "Lock in your ₹99 1-on-1 Root-cause call session.",
     "fields": [
       { "name": "name", "label": "Full Name", "placeholder": "Enter your full name", "required": true, "type": "text" },
       { "name": "email", "label": "Email Address", "placeholder": "Enter your email address", "required": true, "type": "email" },
