@@ -29,7 +29,7 @@ export default function HeroSection({ data, onOpenModal }: HeroSectionProps) {
         </div>
 
         {/* Main Headline */}
-        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[52px] font-black tracking-tight text-[#0F172A] leading-[1.25] sm:leading-[1.2] max-w-4xl mx-auto">
+        <h1 className="text-3xl sm:text-5xl md:text-[54px] lg:text-[60px] font-black tracking-tight text-[#0F172A] leading-[1.2] sm:leading-[1.15] max-w-5xl mx-auto">
           <span>{data.headline.prefix}</span>
           <span className="text-[#E8704A] underline decoration-[#E8704A]/30 decoration-wavy decoration-2">
             {data.headline.highlight1}
@@ -38,8 +38,8 @@ export default function HeroSection({ data, onOpenModal }: HeroSectionProps) {
         </h1>
 
         {/* Sub-headline */}
-        <p className="mt-6 sm:mt-8 text-base sm:text-xl text-slate-700 font-medium leading-relaxed max-w-3xl mx-auto">
-          <strong className="text-[#0F172A] font-semibold">{data.subheadline}</strong>
+        <p className="mt-5 sm:mt-7 text-sm sm:text-base md:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
+          <strong className="text-slate-800 font-semibold">{data.subheadline}</strong>
         </p>
 
         {/* VSL Video Frame (Commented out until VSL is ready)
